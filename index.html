@@ -65,6 +65,11 @@ header{
 .tabs-wrap{background:var(--surface);border-bottom:1px solid var(--border);padding:0 28px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tabs-wrap::-webkit-scrollbar{height:3px}
 .tabs{display:flex;gap:0;min-width:max-content}
+@media(min-width:1000px){
+  .tabs-wrap{padding:0 20px}
+  .tabs .tab{padding-left:clamp(4px,calc((100vw - 1100px)/65),12px);padding-right:clamp(4px,calc((100vw - 1100px)/65),12px)}
+  .tabs .tab-divider{margin-left:2px;margin-right:2px}
+}
 .tab{
   padding:12px 16px;font-size:12px;font-weight:600;letter-spacing:.02em;
   color:var(--muted);border-bottom:2px solid transparent;
@@ -1331,6 +1336,13 @@ function buildTabs(){
     2026 Annual Plan
   </button>`;
   container.innerHTML = html;
+  const active = container.querySelector('.tab.active');
+  const wrap = container.parentElement;
+  if(active && wrap){
+    const a = active.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+    if(a.right > w.right - 16) wrap.scrollLeft += a.right - w.right + 16;
+    else if(a.left < w.left + 16) wrap.scrollLeft -= w.left + 16 - a.left;
+  }
 }
 
 function switchTab(tab){
